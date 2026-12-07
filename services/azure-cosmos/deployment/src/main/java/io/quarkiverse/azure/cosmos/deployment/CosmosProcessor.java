@@ -46,7 +46,9 @@ public class CosmosProcessor {
                 "com.azure.cosmos.implementation.directconnectivity.rntbd.RntbdHealthCheckRequest",
                 com.azure.cosmos.implementation.directconnectivity.rntbd.RntbdRequestManager.class.getName(),
                 "com.azure.cosmos.implementation.directconnectivity.rntbd.RntbdServiceEndpoint$RntbdEndpointMonitoringProvider",
-                com.azure.cosmos.implementation.CosmosSchedulers.class.getName())
+                com.azure.cosmos.implementation.CosmosSchedulers.class.getName(),
+                // holds a static cached Mono subscribed on Schedulers.boundedElastic(), which starts a thread
+                com.azure.cosmos.implementation.clienttelemetry.ClientTelemetry.class.getName())
                 .map(RuntimeInitializedClassBuildItem::new)
                 .forEach(runtimeInitializedClasses::produce);
     }

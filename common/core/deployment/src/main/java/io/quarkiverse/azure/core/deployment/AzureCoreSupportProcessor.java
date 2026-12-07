@@ -58,6 +58,10 @@ public class AzureCoreSupportProcessor {
                 "com.azure.core.http.vertx.VertxHttpClientProvider$GlobalVertxHttpClient"));
         runtimeInitializedClasses.produce(
                 new RuntimeInitializedClassBuildItem("com.azure.core.http.vertx.VertxHttpClientBuilder$DefaultVertx"));
+        // ReferenceManagerImpl holds a static java.lang.ref.Cleaner, which cannot be stored in the image heap
+        runtimeInitializedClasses.produce(new RuntimeInitializedClassBuildItem("com.azure.core.util.ReferenceManager"));
+        runtimeInitializedClasses.produce(
+                new RuntimeInitializedClassBuildItem("com.azure.core.implementation.util.ReferenceManagerImpl"));
     }
 
     @BuildStep
